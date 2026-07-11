@@ -1,0 +1,10 @@
+{
+  "name": "contextseek",
+  "version": "1.7.1",
+  "private": true,
+  "description": "Search selected text across custom websites from the browser context menu.",
+  "scripts": {
+    "test": "node tests.mjs",
+    "release:pack": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-release.ps1"
+  }
+}

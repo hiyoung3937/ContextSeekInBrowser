@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>设置搜索网站</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-bg">
+  <main class="panel options-panel">
+    <header class="page-title">
+      <img src="icons/icon48.png" alt="">
+      <div><h1>搜索设置</h1><p class="lead">管理右键菜单中使用的搜索网站</p></div>
+    </header>
+    <div id="site-list" class="site-list"></div>
+    <button id="add-site" class="button secondary" type="button">添加网站</button>
+    <div class="tip">
+      <strong>搜索网址格式</strong>
+      <span>推荐使用 <code>{query}</code> 精确指定搜索词位置，例如：</span>
+      <code>https://www.google.com/search?q={query}</code>
+    </div>
+    <section class="preference-section">
+      <div><strong>网址预览</strong><p>默认关闭。截图窗口会短暂位于前台，完成后自动返回。</p></div>
+      <div class="preview-preferences">
+        <label class="switch-row"><input id="preview-enabled" type="checkbox"><span>启用网址预览</span></label>
+        <select id="preview-mode" aria-label="网址预览方式" disabled>
+          <option value="iframe">iframe 内嵌预览</option>
+          <option value="screenshot">临时窗口截图预览</option>
+        </select>
+      </div>
+    </section>
+    <section class="archive-section">
+      <div><strong>设置存档</strong><p>将搜索网站导出为文件，或从存档恢复。</p></div>
+      <div class="archive-actions">
+        <button id="export-archive" class="button secondary" type="button">导出存档</button>
+        <button id="import-archive" class="button secondary" type="button">导入存档</button>
+        <input id="archive-file" type="file" accept="application/json,.json" hidden>
+      </div>
+    </section>
+    <div class="actions">
+      <span id="status" role="status"></span>
+      <button id="save" class="button primary" type="button">保存设置</button>
+    </div>
+  </main>
+  <template id="site-row-template">
+    <div class="site-row">
+      <label><span>名称</span><input class="site-name" placeholder="例如：Google"></label>
+      <label class="url-field"><span>搜索网址</span><input class="site-url" placeholder="https://...{query}"></label>
+      <button class="icon-button remove-site" type="button" title="删除">×</button>
+    </div>
+  </template>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

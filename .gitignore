@@ -1,0 +1,21 @@
+# Local Codex metadata
+.agents/
+.codex/
+
+# Local release artifacts
+ContextSeek-v*/
+ContextSeek-v*.zip
+dist/
+release/
+
+# User-exported settings archives
+搜索网站设置-*.json
+
+# High-resolution generated source asset; runtime icons are kept in icons/
+icons/icon-source.png
+
+# Common OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
